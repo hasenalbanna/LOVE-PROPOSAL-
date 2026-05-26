@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Purr-fect Question For You ❤️🐾</title>
+    <!-- Tailwind CSS for rich, responsive styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for lovely heart and floral icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Elegant serif for headers, warm rounded for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffeef2;
+        }
+        
+        .romantic-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Beautiful background styling utilizing the generated garden masterpiece */
+        .bg-garden {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)), url('watermarked_img_8083108417109459922.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Frosted Glassmorphism card effect for perfect contrast over the garden background */
+        .glass-card {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatHeart linear infinite;
+        }
+
+        /* Elegant bouncing indicator */
+        @keyframes bounceGently {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .bounce-gently {
+            animation: bounceGently 2.5s infinite ease-in-out;
+        }
+
+        /* Sweet pulse for the Yes button to draw attention */
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .pulse-heart {
+            animation: heartPulse 1.6s infinite ease-in-out;
+        }
+
+        /* Custom scrollbar to keep layout visually matching the romantic theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffeef2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff8fa3;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff4d6d;
+        }
+    </style>
+</head>
+<body class="bg-garden min-height-screen w-full relative overflow-hidden flex flex-col justify-between select-none">
+
+    <div id="heartParticlesContainer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- Music Controller Option in Top-Right Corner -->
+    <div class="absolute top-4 right-4 z-50 flex items-center gap-2">
+        <button id="musicToggle" class="bg-white/80 hover:bg-white text-rose-500 p-3 rounded-full shadow-lg transition-all flex items-center justify-center border border-pink-100" title="Toggle background music">
+            <i id="musicIcon" class="fas fa-music text-lg"></i>
+        </button>
+    </div>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-8 z-20">
+        
+        <!-- 1. INTRO / ENVELOPE OPENER SCREEN -->
+        <div id="introScreen" class="max-w-md w-full glass-card rounded-3xl p-8 text-center transition-all duration-700 ease-in-out transform scale-100">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-pink-100/80 rounded-full mb-6 bounce-gently border border-pink-200">
+                <i class="fa-solid fa-cat text-5xl text-rose-500 animate-pulse"></i>
+            </div>
+            <h1 class="romantic-title text-3xl md:text-4xl font-extrabold text-rose-600 mb-4">Hello DULLLLLLAKSHIII & MUHIHEEEE... ✨🐾</h1>
+            <p class="text-rose-800 text-lg mb-8 leading-relaxed">
+                I made a sweet little kitty corner just for you. There is a very purr-fect question I want to ask you. Are you ready?
+            </p>
+            <button id="openLetterBtn" class="pulse-heart w-full py-4 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold text-xl rounded-2xl shadow-lg shadow-rose-400/30 hover:shadow-rose-400/50 transition-all duration-300 transform active:scale-95">
+                Open My Kitty Letter 🐾💌
+            </button>
+        </div>
+
+        <!-- 2. MAIN PROPOSAL QUESTION SCREEN -->
+        <div id="proposalScreen" class="max-w-lg w-full glass-card rounded-3xl p-8 text-center hidden transition-all duration-700 ease-in-out transform scale-90 opacity-0 relative overflow-hidden">
+            <!-- Decorative corner blooms -->
+            <div class="absolute -top-6 -left-6 text-pink-300 opacity-40 text-4xl"><i class="fa-solid fa-paw"></i></div>
+            <div class="absolute -bottom-6 -right-6 text-pink-300 opacity-40 text-4xl"><i class="fa-solid fa-paw"></i></div>
+            
+            <div class="mb-6 inline-block relative">
+                 <!-- Kiss GIF shown in the circle on the proposal screen -->
+                <img id="cuteAnimation" class="w-36 h-36 mx-auto rounded-full border-4 border-white/60 shadow-inner object-cover" 
+                     src="ASSEST/KIS.gif" 
+                     alt="Kissing cat gif"
+                     onerror="this.src='https://placehold.co/150x150/ffcad4/ff477e?text=😘+Kiss+Cat+😘'">
+                <div class="absolute -bottom-2 -right-2 bg-rose-500 text-white rounded-full p-2 text-xs shadow-md"><i class="fa-solid fa-paw"></i></div>
+            </div>
+
+            <h2 class="romantic-title text-3xl md:text-4xl font-extrabold text-rose-600 mb-6 leading-tight">
+                Do you love me meow? 🥺👉👈
+            </h2>
+            <p class="text-rose-800 mb-8 max-w-sm mx-auto">
+                No pressure, but my heart is purring entirely for you!
+            </p>
+
+            <!-- Buttons container. Keeps elements safe from overlapping while running away. -->
+            <div id="buttonArea" class="relative flex flex-row items-center justify-center gap-6 h-28 w-full mt-4">
+                <button id="yesBtn" class="pulse-heart z-30 px-10 py-4 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-extrabold text-xl rounded-full shadow-lg shadow-rose-500/30 hover:shadow-rose-600/40 transition-all active:scale-95 duration-200">
+                    Yes! 💖
+                </button>
+                <button id="noBtn" class="z-30 px-8 py-3 bg-neutral-400 hover:bg-neutral-500 text-white font-bold text-lg rounded-full shadow-md transition-all duration-150 absolute" style="left: 60%;">
+                    No 💔
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. SUCCESS / CELEBRATION SCREEN -->
+        <div id="celebrationScreen" class="max-w-2xl w-full glass-card rounded-3xl p-8 text-center hidden transition-all duration-1000 ease-in-out transform scale-90 opacity-0 relative">
+            <div class="absolute -top-4 right-4 text-rose-500 animate-pulse text-3xl"><i class="fa-solid fa-cat"></i></div>
+            
+            <div class="mb-6 relative">
+                <!-- Kiss GIF shown inside the circle after Yes is clicked -->
+                <img id="kissGif" class="w-48 h-48 mx-auto rounded-full border-4 border-white/80 shadow-lg object-cover" 
+                     src="ASSEST/KIS.gif" 
+                     alt="Kiss gif"
+                     onerror="this.src='https://placehold.co/180x180/ffd0ec/ff2a65?text=😘+Kiss+Gif+😘'">
+            </div>
+
+            <h2 class="romantic-title text-3xl md:text-5xl font-black text-rose-600 mb-4 animate-bounce">
+                Yay! I love you meow & forever! 😻💍
+            </h2>
+            <p class="text-rose-800 text-xl font-medium mb-8">
+                You've made me the happiest hooman in the universe! ❤️🐾
+            </p>
+
+            <!-- Decorative custom scrollable Letter Box to express more love -->
+            <div class="bg-white/60 rounded-2xl p-6 text-left max-h-48 overflow-y-auto border border-pink-100/50 shadow-inner mb-6 text-rose-900 leading-relaxed text-base">
+                <p class="font-bold mb-2">My Dearest,</p>
+                <p class="mb-3">Every day with you feels like finding the perfect, warm, sunny spot by the window. Your laugh makes my heart purr instantly, your comfort makes me feel safe, and having your love makes me feel absolutely unstoppable.</p>
+                <p class="mb-3">I wrote this special code to tell you that you are my absolute favorite person in the entire world. I promise to always snuggle close, share my treats, make you smile, support you, and love you unconditionally forever.</p>
+                <p class="text-right italic font-bold text-rose-600">- Your Favorite Hooman ✨</p>
+            </div>
+
+            <!-- Mini memory grid of love -->
+            <div class="grid grid-cols-2 gap-4 mt-6">
+                <div class="bg-white/80 p-3 rounded-2xl shadow-sm border border-pink-100 transform -rotate-2 hover:rotate-0 transition-all duration-300">
+                    <p class="text-xs text-rose-500 font-semibold uppercase tracking-wider">My Promise 🐾</p>
+                    <p class="text-sm font-bold text-rose-800 mt-1">Unlimited snugs & forehead kisses!</p>
+                </div>
+                <div class="bg-white/80 p-3 rounded-2xl shadow-sm border border-pink-100 transform rotate-2 hover:rotate-0 transition-all duration-300">
+                    <p class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Our Journey 😻</p>
+                    <p class="text-sm font-bold text-rose-800 mt-1">Stuck like cat hair on a dark sweater!</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full text-center py-4 bg-black/10 backdrop-blur-sm text-white/90 text-sm z-20">
+        <p class="font-medium">Made with all the <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i> in the world for DULLLLLLAKSHIII & MUHIHEEEE</p>
+    </footer>
+
+    <script>
+        // --- Web Audio Synthesizer (Music Box melody) ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let playInterval = null;
+
+        // Sweet lullaby / romantic melody notes
+        const melody = [
+            { note: "E5", duration: 0.4 },
+            { note: "G5", duration: 0.4 },
+            { note: "C6", duration: 0.6 },
+            { note: "B5", duration: 0.4 },
+            { note: "G5", duration: 0.4 },
+            { note: "A5", duration: 0.6 },
+            { note: "F5", duration: 0.4 },
+            { note: "D5", duration: 0.4 },
+            { note: "C5", duration: 0.8 },
+            { note: "E5", duration: 0.4 },
+            { note: "G5", duration: 0.4 },
+            { note: "A5", duration: 0.6 },
+            { note: "C6", duration: 0.4 },
+            { note: "G5", duration: 0.8 }
+        ];
+
+        const noteFreqs = {
+            "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46,
+            "G5": 783.99, "A5": 880.00, "B5": 987.77, "C6": 1046.50
+        };
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Play individual Music Box Pluck
+        function playNote(freq, start, duration) {
+            if (!audioCtx) return;
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            // Soft sine wave blended with triangle to mimic a lovely bell or crystal music box
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+
+            // Envelope to mimic sweet high bell chime resonance
+            gainNode.gain.setValueAtTime(0.001, start);
+            gainNode.gain.exponentialRampToValueAtTime(0.3, start + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+            // Simple Bandpass to make notes warmer and rounded
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(1200, start);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(start);
+            osc.stop(start + duration);
+        }
+
+        function playLullaby() {
+            if (!audioCtx) return;
+            let time = audioCtx.currentTime;
+            
+            melody.forEach((item) => {
+                const freq = noteFreqs[item.note];
+                if (freq) {
+                    playNote(freq, time, item.duration);
+                    // Add delay offset for next notes
+                    time += item.duration + 0.1;
+                }
+            });
+        }
+
+        function startMusicAutomatically() {
+            if (isMusicPlaying) return;
+            initAudio();
+            if (audioCtx) {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isMusicPlaying = true;
+                
+                const icon = document.getElementById('musicIcon');
+                const button = document.getElementById('musicToggle');
+                if (icon) icon.className = "fas fa-volume-up text-lg animate-pulse";
+                if (button) {
+                    button.classList.remove('bg-white/80', 'text-rose-500');
+                    button.classList.add('bg-rose-500', 'text-white');
+                }
+                
+                // Play immediately, then loop
+                playLullaby();
+                playInterval = setInterval(() => {
+                    playLullaby();
+                }, 7500); // Loops the cute melody sequence
+            }
+            // Clean up interaction triggers once music successfully plays
+            removeAutoplayListeners();
+        }
+
+        function removeAutoplayListeners() {
+            const events = ['click', 'touchstart', 'pointerdown', 'keydown', 'mousemove', 'scroll'];
+            events.forEach(event => {
+                document.removeEventListener(event, startMusicAutomatically);
+            });
+        }
+
+        function addAutoplayListeners() {
+            const events = ['click', 'touchstart', 'pointerdown', 'keydown', 'mousemove', 'scroll'];
+            events.forEach(event => {
+                document.addEventListener(event, startMusicAutomatically, { passive: true });
+            });
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const icon = document.getElementById('musicIcon');
+            const button = document.getElementById('musicToggle');
+            
+            if (isMusicPlaying) {
+                clearInterval(playInterval);
+                isMusicPlaying = false;
+                icon.className = "fas fa-music text-lg";
+                button.classList.remove('bg-rose-500', 'text-white');
+                button.classList.add('bg-white/80', 'text-rose-500');
+                removeAutoplayListeners();
+            } else {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isMusicPlaying = true;
+                icon.className = "fas fa-volume-up text-lg animate-pulse";
+                button.classList.remove('bg-white/80', 'text-rose-500');
+                button.classList.add('bg-rose-500', 'text-white');
+                
+                // Play immediately, then loop
+                playLullaby();
+                playInterval = setInterval(() => {
+                    playLullaby();
+                }, 7500);
+            }
+        }
+
+        document.getElementById('musicToggle').addEventListener('click', toggleMusic);
+
+        // --- Setup background heart generators ---
+        const heartContainer = document.getElementById('heartParticlesContainer');
+        const heartIcons = ['fa-heart', 'fa-paw', 'fa-star', 'fa-cat'];
+        
+        function generateHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle', 'text-rose-400', 'opacity-80');
+            
+            // Randomly select icon
+            const randomIcon = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.innerHTML = `<i class="fa-solid ${randomIcon}"></i>`;
+            
+            // Random positioning, sizes, and delays
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 4 + 4 + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            
+            heartContainer.appendChild(heart);
+
+            // Clean up old elements
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Run ambient hearts
+        setInterval(generateHeart, 450);
+
+        // --- Adding Screen Transition Controller ---
+        const introScreen = document.getElementById('introScreen');
+        const proposalScreen = document.getElementById('proposalScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const openLetterBtn = document.getElementById('openLetterBtn');
+
+        openLetterBtn.addEventListener('click', () => {
+            // Initiate Music automatically with user interaction if allowed, or offer melody
+            if (!isMusicPlaying) {
+                startMusicAutomatically();
+            }
+
+            // Slide out Intro
+            introScreen.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                
+                // Slide in Proposal screen
+                proposalScreen.classList.remove('hidden');
+                setTimeout(() => {
+                    proposalScreen.classList.remove('scale-90', 'opacity-0');
+                    proposalScreen.classList.add('scale-100', 'opacity-100');
+                }, 50);
+            }, 500);
+        });
+
+        // --- Dodging "No" Button Engine ---
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const buttonArea = document.getElementById('buttonArea');
+
+        function dodgeNoButton(e) {
+            // Play a soft chime when she tries to click "No"
+            if (audioCtx) {
+                playNote(880, audioCtx.currentTime, 0.15); // Quick high playful chime
+            }
+
+            // Fetch container bounds to keep button floating safely inside user's visible range
+            const container = buttonArea.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Generate a random position inside safe borders of card
+            let randomX = Math.random() * (container.width - btnWidth - 40) + 20;
+            let randomY = Math.random() * (container.height - btnHeight - 40) + 20;
+
+            // Guard rails: Avoid placing "No" button too close or on top of "Yes"
+            const yesRect = yesBtn.getBoundingClientRect();
+            const yesRelX = yesRect.left - container.left;
+            const yesRelY = yesRect.top - container.top;
+
+            // If overlap detected, shift coordinates safely to opposite corner
+            if (Math.abs(randomX - yesRelX) < 100 && Math.abs(randomY - yesRelY) < 60) {
+                randomX = (randomX < container.width / 2) ? randomX + 110 : randomX - 110;
+                randomY = (randomY < container.height / 2) ? randomY + 50 : randomY - 50;
+            }
+
+            // Set new position
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Triggers dodging on hover & click attempts
+        noBtn.addEventListener('mouseenter', dodgeNoButton);
+        noBtn.addEventListener('click', dodgeNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Stop native taps on mobile from bypassing dodge
+            dodgeNoButton();
+        });
+
+        // --- Celebration Confetti Generator ---
+        yesBtn.addEventListener('click', () => {
+            // Stop the standard background loop chimes
+            if (isMusicPlaying) {
+                clearInterval(playInterval);
+            }
+
+            const kissGif = document.getElementById('kissGif');
+            if (kissGif) {
+                kissGif.src = 'ASSEST/KIS.gif';
+            }
+            
+            // Celebrate with sweet victory chime chords!
+            if (audioCtx) {
+                const now = audioCtx.currentTime;
+                // Rich, magical major chord
+                playNote(523.25, now, 0.6);        // C5
+                playNote(659.25, now + 0.1, 0.6);  // E5
+                playNote(783.99, now + 0.2, 0.6);  // G5
+                playNote(1046.50, now + 0.3, 1.2); // C6 (High ring)
+            }
+
+            // Transition Proposal Screen to Success Celebration
+            proposalScreen.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                proposalScreen.classList.add('hidden');
+                
+                celebrationScreen.classList.remove('hidden');
+                setTimeout(() => {
+                    celebrationScreen.classList.remove('scale-90', 'opacity-0');
+                    celebrationScreen.classList.add('scale-100', 'opacity-100');
+                }, 50);
+            }, 500);
+
+            // Generate colorful confetti storms
+            for (let i = 0; i < 150; i++) {
+                setTimeout(createConfettiItem, i * 15);
+            }
+        });
+
+        // Creates a shower of hearts and sparkles
+        function createConfettiItem() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('heart-particle');
+            
+            // Rich color palette of rose, gold and lavender
+            const colors = ['#ff0a54', '#ff477e', '#ff70a6', '#ff85a1', '#fbb1bd', '#f9bec7', '#ffca3a', '#9b5de5'];
+            const icons = ['fa-heart', 'fa-paw', 'fa-cat', 'fa-star', 'fa-wand-magic-sparkles'];
+            const chosenIcon = icons[Math.floor(Math.random() * icons.length)];
+            const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            confetti.innerHTML = `<i class="fa-solid ${chosenIcon}" style="color: ${chosenColor}"></i>`;
+            
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.fontSize = Math.random() * 25 + 12 + 'px';
+            confetti.style.animationDuration = Math.random() * 2.5 + 1.8 + 's';
+            confetti.style.zIndex = "40";
+            
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 4500);
+        }
+
+        // Initialize the instant auto-playback setup
+        window.onload = function() {
+            // Try to play immediately (in case browser autoplay permission is already enabled)
+            try {
+                startMusicAutomatically();
+            } catch (e) {
+                console.log("Awaiting first human gesture to start music box safely.");
+            }
+            // Listen for any gesture to instantly trigger it seamlessly
+            addAutoplayListeners();
+        };
+    </script>
+</body>
+</html>
